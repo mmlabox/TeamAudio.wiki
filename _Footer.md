@@ -1,1 +1,1 @@
-# Footer
+Wiki created by Robin Andersson, Belis Sabanovic and Martin Gyllström
