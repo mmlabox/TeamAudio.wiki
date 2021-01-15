@@ -57,6 +57,8 @@ The Server and Client talks via ZMQ PUSH/PULL -pattern [(read more about this he
 
 Server is started by simply running the zmq_server.py in the Terminal (for instance). Remember to also configure ports and I/O to allow incoming tcp connection on the specified port for the ZMQ. 
 
+The credentials used for InfluxDB is currently in a config.py file with its according variable (see image below), this could ofcourse be modified, as long as you provide the parameters for the InfluxDB connection in the diarization_service.py
+
 ### 2.5 Modules - Speaker Diarization
 The Speaker Diarization module currently consists of a Google Cloud API ( https://cloud.google.com/speech-to-text/docs/multiple-voices ). There is comprehensive documentation on the API and there's no need to dig too deep into it in this document. As previously mentioned there is a set of parameters that can be adjusted. The most fluctuant ones in our case is:
 * channels
@@ -67,4 +69,16 @@ Another interesting parameter is the “model”, usually it's set to nothing wh
 
 The API returns the results in a result-object where we take out the word list and iterate through it to calculate the number of words each speaker has said, as well as the list of all the words associated with that speaker.
 
+All the code for using the Speaker Diarization is manifasted in the Server code under diarization_service.py
+
 ## 3. Improvements
+### 3.1 Speaker Diarization Framework
+First and foremost, the current framework for speaker diarization is not optimal due to a couple of reasons:
+* Its expensive
+* We don't own the data, we just send a audiofile to Google which in return gives us transcribed text. This is against the idea of integrity of user and user data stated in the project.
+* We cant control the model - we have no idea how the model works, we're just seeing the frontside of it through its API, we can't improve it or tweak it too much to fit our needs.
+
+The only reason we chose the Google Cloud API for Speaker Diarization was to have a finished MVP. We were initially working with [pyannote](https://pyannote.github.io) (a open source Speaker Diarization framework) but it would take too much time in order to get it to work properly. Hence, the current speaker diarization is only for proof of concept.
+
+### 3.2 Real Time Data Streaming
+As it is for now, the recordings is manual and is within a given timeframe
