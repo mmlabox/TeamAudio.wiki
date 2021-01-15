@@ -83,4 +83,4 @@ First and foremost, the current framework for speaker diarization is not optimal
 The only reason we chose the Google Cloud API for Speaker Diarization was to have a finished MVP. We were initially working with [pyannote](https://pyannote.github.io) (a open source Speaker Diarization framework) but it would take too much time in order to get it to work properly. Hence, the current speaker diarization is only for proof of concept.
 
 ### 3.2 Real Time Data Streaming
-As it is for now, the recordings is manual and is within a given timeframe. This also results in the timeframes in the influxDB
+As it is for now, the recordings is manual and is within a given timeframe. This also results in the timeframes in the influxDB not being optimized and matching the other sensor data of the same timeframe. The timestamps is given at the point where the data is sent to the InfluxDB, meaning if we get it all in a batch at a time, they will all have the same data, even if it could differ up to 58 seconds between the words.
