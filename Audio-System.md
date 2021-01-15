@@ -59,6 +59,8 @@ Server is started by simply running the zmq_server.py in the Terminal (for insta
 
 The credentials used for InfluxDB is currently in a config.py file with its according variable (see image below), this could ofcourse be modified, as long as you provide the parameters for the InfluxDB connection in the diarization_service.py
 
+![config file](https://github.com/mmlabox/_WikiResourcesTeamAudio/blob/master/Skärmavbild%202021-01-15%20kl.%2013.58.15.png)
+
 ### 2.5 Modules - Speaker Diarization
 The Speaker Diarization module currently consists of a Google Cloud API ( https://cloud.google.com/speech-to-text/docs/multiple-voices ). There is comprehensive documentation on the API and there's no need to dig too deep into it in this document. As previously mentioned there is a set of parameters that can be adjusted. The most fluctuant ones in our case is:
 * channels
