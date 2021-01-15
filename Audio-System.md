@@ -7,10 +7,7 @@ The Multimodal box (MMBOX) system is divided into three main parts; Audio, Syste
 The Audio system’s main task is to use speaker diarization in order to know who said what and when. Viewing it as a Black Box, we have audio as input, and a Pandas Dataframe as output. The Diagram below shows a simple overview of the Audio System as a Black Box.
 
 
-
-
-
-
+![Black box of audio system](https://github.com/mmlabox/_WikiResourcesTeamAudio/blob/master/black-box.png)
 
 
 This is a very simplified model of the Audio System, and in order to understand it more fully, we can divide the system into three main parts; Client, Server and Speaker Diarization. The system is built modulary, meaning, each of the three parts could be switched out and replaced, as long as it follows the communication protocol between the modules.
@@ -22,8 +19,7 @@ This is a very simplified model of the Audio System, and in order to understand 
 The Different modules communicate by different protocols. Client sends data to the Server with ZMQ which is an open source framework developed for asynchronous messaging. The Server which processes the data from the client, is using the Speaker Diarization to retrieve transcribed words as well as speaker tags from the audio file. Then packaging the retrieved data into Pandas dataframes. The server then uses a Library for sending the dataframes to an Influx Database. As you can see, each part could easily be swapped out and/or changed by just adjusting the code a bit. As it is for now, the Speaker Diarization is performed through a Google Cloud API. But all we need from the API is the transcribed files, of who said what. By swapping it out we could just remove the code that calls the API and retrieves the data (packaged in python objects) to whatever Speaker Diarization tool/framework we want, and adjust it to package the data into dataframes. We could also swap out the Client, because all that connects the Client with the Server is the ZMQ protocol, where we could for instance switch protocol (because all we need is a audiofile) or just add another Client that uses the protocol to connect and send data to the Server.
 
 
-
-
+![Image of modules of audio system](https://github.com/mmlabox/_WikiResourcesTeamAudio/blob/master/Modules.png)
 
 
 ### 2.3 Modules - Client
