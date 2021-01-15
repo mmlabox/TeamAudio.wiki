@@ -1,9 +1,9 @@
-MMBOX - Speaker Diarization
-1. Introduction 
+# MMBOX - Audio System
+## 1. Introduction 
 The Multimodal box (MMBOX) system is divided into three main parts; Audio, System and Video. This documentation will cover the first part, audio. At the time this documentation is written, the whole system is still in a MVP-phase. This document will not be provided as a manual for setting up and using the system, but rather aims to give a good understanding of how the system is designed and implemented.
 
-2. Implementation
-2.1 Overview
+## 2. Implementation
+### 2.1 Overview
 The Audio system’s main task is to use speaker diarization in order to know who said what and when. Viewing it as a Black Box, we have audio as input, and a Pandas Dataframe as output. The Diagram below shows a simple overview of the Audio System as a Black Box.
 
 
@@ -18,7 +18,7 @@ This is a very simplified model of the Audio System, and in order to understand 
 
 
 
-2.2 Modules - Communication
+### 2.2 Modules - Communication
 The Different modules communicate by different protocols. Client sends data to the Server with ZMQ which is an open source framework developed for asynchronous messaging. The Server which processes the data from the client, is using the Speaker Diarization to retrieve transcribed words as well as speaker tags from the audio file. Then packaging the retrieved data into Pandas dataframes. The server then uses a Library for sending the dataframes to an Influx Database. As you can see, each part could easily be swapped out and/or changed by just adjusting the code a bit. As it is for now, the Speaker Diarization is performed through a Google Cloud API. But all we need from the API is the transcribed files, of who said what. By swapping it out we could just remove the code that calls the API and retrieves the data (packaged in python objects) to whatever Speaker Diarization tool/framework we want, and adjust it to package the data into dataframes. We could also swap out the Client, because all that connects the Client with the Server is the ZMQ protocol, where we could for instance switch protocol (because all we need is a audiofile) or just add another Client that uses the protocol to connect and send data to the Server.
 
 
@@ -26,7 +26,7 @@ The Different modules communicate by different protocols. Client sends data to t
 
 
 
-2.3 Modules - Client
+### 2.3 Modules - Client
 The Client is simply a python script designed for running on a Raspberry Pi connected to a Respeaker 4-Mic Array. The script should first be running through the terminal, when running, the user has to press ‘s’ on the keyboard to start recording. The Script is designed to record until an interruption occurs. Right now there is two types of interruptions:
 User press ‘q’ on the keyboard
 59 seconds have passed. This is a current limitation set due to the Google Cloud API for Speaker Diarization only transcribes audio files up to 60 seconds.
@@ -41,8 +41,8 @@ The Client consists of two python files:
 app.py - handles the recording of sound and start and quit input.
 client.py - sends the data through the ZMQ protocol to the server.
 
-2.4 Modules - Server
-2.5 Modules - Speaker Diarization
+### 2.4 Modules - Server
+### 2.5 Modules - Speaker Diarization
 The Speaker Diarization module currently consists of a Google Cloud API ( https://cloud.google.com/speech-to-text/docs/multiple-voices ). There is comprehensive documentation on the API and there's no need to dig too deep into it in this document. As previously mentioned there is a set of parameters that can be adjusted. The most fluctuant ones in our case is:
 channels
 number of people
@@ -51,4 +51,4 @@ sample rate
 Another interesting parameter is the “model”, usually it's set to nothing which means it uses the standard model. We have currently changed it to “video” (https://cloud.google.com/speech-to-text/docs/transcription-model) where it in our case boosted the results a lot. The video model allows for recognition of even lower quality sounds (and is a bit more pricier than the standard model). This is also the one we have done most of our tests with since we were all working from distance due to the corona pandemic, and had to record audio from one microphone while talking over video-call.
 
 The API returns the results in a result-object where we take out the word list and iterate through it to calculate the number of words each speaker has said, as well as the list of all the words associated with that speaker.
-3. Improvements
+## 3. Improvements
