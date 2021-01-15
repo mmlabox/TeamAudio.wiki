@@ -1,3 +1,8 @@
-## Welcome to Team Audio wiki!
+# Welcome to Team Audio wiki!
+Check out our pages, [Audio System](https://github.com/mmlabox/TeamAudio/wiki/Audio-System) and [Team Audio Documentation](https://github.com/mmlabox/TeamAudio/wiki/Team-Audio-Documentation), for some interesting information.
 
-Check out our pages, **Audio System** and **Team Audio Documentation** for some interesting information.
+## Audio System
+This wiki page describes which modules were used for the audio system, which includes the server and the client part. Furthermore, this page also describes how these work together and independently and how speaker diarization is used.
+
+## Team Audio Documentation
+This wiki page is longer and is about how we went about doing certain things in the project. The document discusses failures, successes, problems (and how we managed to solve these) and describes why we did as we did.
