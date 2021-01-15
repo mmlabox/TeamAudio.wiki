@@ -7,7 +7,9 @@ The Multimodal box (MMBOX) system is divided into three main parts; Audio, Syste
 The Audio system’s main task is to use speaker diarization in order to know who said what and when. Viewing it as a Black Box, we have audio as input, and a Pandas Dataframe as output. The Diagram below shows a simple overview of the Audio System as a Black Box.
 
 
+
 ![Black box of audio system](https://github.com/mmlabox/_WikiResourcesTeamAudio/blob/master/black-box.png)
+
 
 
 This is a very simplified model of the Audio System, and in order to understand it more fully, we can divide the system into three main parts; Client, Server and Speaker Diarization. The system is built modulary, meaning, each of the three parts could be switched out and replaced, as long as it follows the communication protocol between the modules.
