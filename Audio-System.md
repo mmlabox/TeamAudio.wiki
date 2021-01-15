@@ -44,9 +44,16 @@ The Client consists of two python files:
 The Server module currently consists of python scripts running on a Linux VM on the cloud. The server is divided into two main files:
 * diarization_service.py
 * zmq_server.py
+
 There is also two more files:
 * testclient.py (test client for the zmq server, sends a audio file, not updated to use the hashmap with all the values in its message)
 * config.py (hidden via .gitignore, containing credentials for the influxDB)
+
+The diarization_service.py contains the code for talking to the Google Cloud API (Speaker Diarization) and to map the resulting values into a Pandas dataframe. 
+
+The zmq_server.py is the code that sits and wait for incoming requests with the ZMQ protocol and then delegates the data to the diarization_service.py.
+
+The Server and Client talks via ZMQ PUSH/PULL -pattern [(read more about this here)](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pushpull.html)
 
 ### 2.5 Modules - Speaker Diarization
 The Speaker Diarization module currently consists of a Google Cloud API ( https://cloud.google.com/speech-to-text/docs/multiple-voices ). There is comprehensive documentation on the API and there's no need to dig too deep into it in this document. As previously mentioned there is a set of parameters that can be adjusted. The most fluctuant ones in our case is:
