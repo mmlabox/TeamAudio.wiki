@@ -1,1 +1,1 @@
-Welcome to the TeamAudio wiki!
+Welcome to the Team Audio wiki!
