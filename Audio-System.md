@@ -28,25 +28,26 @@ The Different modules communicate by different protocols. Client sends data to t
 
 ### 2.3 Modules - Client
 The Client is simply a python script designed for running on a Raspberry Pi connected to a Respeaker 4-Mic Array. The script should first be running through the terminal, when running, the user has to press ‘s’ on the keyboard to start recording. The Script is designed to record until an interruption occurs. Right now there is two types of interruptions:
-User press ‘q’ on the keyboard
-59 seconds have passed. This is a current limitation set due to the Google Cloud API for Speaker Diarization only transcribes audio files up to 60 seconds.
+* User press ‘q’ on the keyboard
+* 59 seconds have passed. This is a current limitation set due to the Google Cloud API for Speaker Diarization only transcribes audio files up to 60 seconds.
 
 When the audio is recorded (as a .wav -file) it is packaged into a Hashmap together with other values and sent through the ZMQ protocol to the server. These other (than wav -file) values is the following:
-channels (number of microphone arrays)
-sample rate (hz in the audio file)
-people (number of people speaking in the audio file) Note: This is not yet implemented and has to be fixed, at the moment this information is not passed from client to server and is hardcoded in the server (set at 4 people).
+* channels (number of microphone arrays)
+* sample rate (hz in the audio file)
+* people (number of people speaking in the audio file) Note: This is not yet implemented and has to be fixed, at the moment this information is not passed from client to server and is hardcoded in the server (set at 4 people).
+
 All these values can be seen and configured at the beginning of the app.py file. Right now the values are hardcoded from the client side (instead of server side) for higher modularity. This could be improved by creating an interface for also providing this information before every recording. Also note that this information is specific for the current implementation of Speaker Diarization, because the Google Cloud API requires this information in the API calls.
 
 The Client consists of two python files:
-app.py - handles the recording of sound and start and quit input.
-client.py - sends the data through the ZMQ protocol to the server.
+* app.py - handles the recording of sound and start and quit input.
+* client.py - sends the data through the ZMQ protocol to the server.
 
 ### 2.4 Modules - Server
 ### 2.5 Modules - Speaker Diarization
 The Speaker Diarization module currently consists of a Google Cloud API ( https://cloud.google.com/speech-to-text/docs/multiple-voices ). There is comprehensive documentation on the API and there's no need to dig too deep into it in this document. As previously mentioned there is a set of parameters that can be adjusted. The most fluctuant ones in our case is:
-channels
-number of people
-sample rate
+* channels
+* number of people
+* sample rate
 
 Another interesting parameter is the “model”, usually it's set to nothing which means it uses the standard model. We have currently changed it to “video” (https://cloud.google.com/speech-to-text/docs/transcription-model) where it in our case boosted the results a lot. The video model allows for recognition of even lower quality sounds (and is a bit more pricier than the standard model). This is also the one we have done most of our tests with since we were all working from distance due to the corona pandemic, and had to record audio from one microphone while talking over video-call.
 
