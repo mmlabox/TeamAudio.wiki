@@ -1,1 +1,1 @@
-Wiki created by Robin Andersson, Belis Sabanovic and Martin Gyllström
+Wiki created by Robin Andersson, Belis Sabanovic and Martin Gyllström.
