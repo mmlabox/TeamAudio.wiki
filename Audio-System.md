@@ -55,6 +55,8 @@ The zmq_server.py is the code that sits and wait for incoming requests with the 
 
 The Server and Client talks via ZMQ PUSH/PULL -pattern [(read more about this here)](https://learning-0mq-with-pyzmq.readthedocs.io/en/latest/pyzmq/patterns/pushpull.html)
 
+Server is started by simply running the zmq_server.py in the Terminal (for instance). Remember to also configure ports and I/O to allow incoming tcp connection on the specified port for the ZMQ. 
+
 ### 2.5 Modules - Speaker Diarization
 The Speaker Diarization module currently consists of a Google Cloud API ( https://cloud.google.com/speech-to-text/docs/multiple-voices ). There is comprehensive documentation on the API and there's no need to dig too deep into it in this document. As previously mentioned there is a set of parameters that can be adjusted. The most fluctuant ones in our case is:
 * channels
@@ -64,4 +66,5 @@ The Speaker Diarization module currently consists of a Google Cloud API ( https:
 Another interesting parameter is the “model”, usually it's set to nothing which means it uses the standard model. We have currently changed it to “video” (https://cloud.google.com/speech-to-text/docs/transcription-model) where it in our case boosted the results a lot. The video model allows for recognition of even lower quality sounds (and is a bit more pricier than the standard model). This is also the one we have done most of our tests with since we were all working from distance due to the corona pandemic, and had to record audio from one microphone while talking over video-call.
 
 The API returns the results in a result-object where we take out the word list and iterate through it to calculate the number of words each speaker has said, as well as the list of all the words associated with that speaker.
+
 ## 3. Improvements
