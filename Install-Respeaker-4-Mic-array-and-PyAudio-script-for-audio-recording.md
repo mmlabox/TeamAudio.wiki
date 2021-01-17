@@ -69,7 +69,6 @@ Use the following command to install keyboard library and run the script, use th
 
 - Run script: 
 - $ sudo python app.py
-- $ sudo python3 app.py
 
 ### References 
 - [1] https://crosstalksolutions.com/getting-started-with-raspberry-pi-4/
