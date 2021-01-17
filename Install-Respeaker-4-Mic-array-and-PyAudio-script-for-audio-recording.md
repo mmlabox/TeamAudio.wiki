@@ -74,7 +74,9 @@ Use the following command to install keyboard library and run the script, use th
 - [3] https://www.geeksforgeeks.org/keyboard-module-in-python/
 
 
-
+### Good source for different diarization frameworks and open-source projects.
+- https://github.com/wq2012/awesome-diarization
+- https://awesomeopensource.com/projects/speaker-recognition
 
 
 
