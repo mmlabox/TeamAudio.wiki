@@ -1,5 +1,3 @@
-# 1. Team Audio Documentation
-
 ### Getting the Respeaker 4-Mic Array up and running on the Raspberry pi 4
 The ReSpeaker 4-Mic Array is a quad-microphone expansion board for Raspberry Pi designed for AI and voice applications.
 We have used it to build and try out different frameworks and scripts to get the Speaker Diarization and Speaker Recognition working and optimized for the project.
