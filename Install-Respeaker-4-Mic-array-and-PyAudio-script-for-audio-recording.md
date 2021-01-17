@@ -67,6 +67,9 @@ Use the following command to install keyboard library and run the script, use th
 - $ sudo pip install keyboard
 - $ sudo apt-get install python-pyaudio
 
+- Run script: 
+- $ sudo python app.py
+- $ sudo python3 app.py
 
 ### References 
 - [1] https://crosstalksolutions.com/getting-started-with-raspberry-pi-4/
